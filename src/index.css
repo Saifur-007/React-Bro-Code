@@ -109,3 +109,34 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+
+.card{
+  width: 306px;
+  height: 520px;
+  background-image: url(./assets/snow.png);
+  background-repeat: no-repeat;
+  background-size: 306px 520px;
+  padding: 20px;
+  margin: 20px;
+  display: inline-block;
+}
+.card-h2{
+  text-align: center;
+  color: #262527;
+  font-size: 26px;
+  padding-bottom: 10px;
+}
+.card-button{
+  text-align: center;
+  width: 100px;
+  height: 32px;
+  color: #ffff;
+  padding: 7px 16px;
+  font-size: 14px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: #262527;
+  border-radius: 0.25rem;
+}
