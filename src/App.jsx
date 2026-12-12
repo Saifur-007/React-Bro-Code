@@ -1,11 +1,9 @@
-import Card from "./Card"
+import FavoriteButton from  "./FavoriteButton"
 
 function App() {
   return(
     <>
-      <Card/>
-      <Card/>
-      <Card/>
+      <FavoriteButton/>
     </>
   )
 }
