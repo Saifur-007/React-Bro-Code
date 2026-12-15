@@ -1,6 +1,7 @@
 import FavoriteButton from  "./FavoriteButton"
 import Greeting from "./Greeting"
 import Counter from "./Counter"
+import DiceRoller from "./DiceRoller"
 
 function App() {
   return(
@@ -8,6 +9,7 @@ function App() {
       <FavoriteButton/>
       <Greeting/>
       <Counter/>
+      <DiceRoller/>
     </>
   )
 }
