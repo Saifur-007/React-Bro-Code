@@ -5,15 +5,12 @@ import DiceRoller from "./DiceRoller"
 import ColorPicker from "./ColorPicker"
 import Button01 from "./Button01/Button01"
 import Student from "./Student"
+import UserGreeting from "./UserGreeting"
 
-function App() {
+export default function App() {
   return(
     <>
-      <Student name = "Saif" age = {25} isStudent={true}/>
-      <Student name = "alu" age = {15} isStudent={false}/>
-      <Student/>
+      <UserGreeting isLoggedIn={false} userName="Saif"/>
     </>
   )
 }
-
-export default App

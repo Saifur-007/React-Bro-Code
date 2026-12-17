@@ -149,3 +149,10 @@ code {
 .button01{
   color: #aa3bff;
 }
+
+.welcome-massage{
+  background-color: green;
+}
+.login-prompt{
+  background-color: red;
+}
