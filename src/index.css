@@ -150,9 +150,60 @@ code {
   color: #aa3bff;
 }
 
-.welcome-massage{
-  background-color: green;
+.login-page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(#e6f1fc, #f7f9fc);
 }
-.login-prompt{
-  background-color: red;
+
+.login-card {
+  width: min(100%, 410px);
+  min-width: 0;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px #193e6c1a, 0 2px 6px #193e6c0d;
+}
+
+.login-card::before {
+  content: "";
+  display: block;
+  aspect-ratio: 2;
+  background: url("./assets/mountains.svg") center / cover;
+}
+
+.login-card h2 {
+  margin: 32px 20px 24px;
+  color: #152c4e;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+}
+
+.login-card button {
+  width: 84%;
+  margin-bottom: 32px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #204fa3;
+  color: white;
+  font: 600 16px var(--sans);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: #143977;
+}
+
+.login-card button:focus-visible {
+  outline: 3px solid #609bfa;
+  outline-offset: 3px;
+}
+
+.login-card button span {
+  margin-left: 10px;
 }
