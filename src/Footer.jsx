@@ -1,9 +1,9 @@
-function Footer(){
-    return(
-        <footer>
-            <p>© {new Date().getFullYear()}Your Website Name</p>
-        </footer>
-    );
+function Footer() {
+  return (
+    <footer>
+      <p>© {new Date().getFullYear()}Your Website Name</p>
+    </footer>
+  );
 }
 
-export default Footer
+export default Footer;
