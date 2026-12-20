@@ -1,4 +1,6 @@
 import List from "./List";
+import Button02 from "./Button02";
+import ProfilePicture from "./ProfilePicture";
 
 export default function App() {
   const fruits = [
@@ -23,6 +25,9 @@ export default function App() {
       {vegetables.length > 0 && (
         <List items={vegetables} category="Vegetables" />
       )}
+
+      <Button02 />
+      <ProfilePicture />
     </>
   );
 }
