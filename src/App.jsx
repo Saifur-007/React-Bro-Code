@@ -21,9 +21,8 @@ export default function App() {
     <>
       {fruits.length > 0 && <List items={fruits} category="Fruits" />}
       {vegetables.length > 0 && (
-        <list items={vegetables} category="Vegetables" />
+        <List items={vegetables} category="Vegetables" />
       )}
     </>
   );
 }
-ß;

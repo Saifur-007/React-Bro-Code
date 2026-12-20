@@ -208,3 +208,17 @@ code {
 .login-card button span {
   margin-left: 10px;
 }
+
+.list-category {
+  background-color: #609bfa;
+  background-size: 100px;
+  font-size: 40px;
+  padding: 30px 0;
+}
+
+.list-items {
+  width: auto;
+  margin: 0% auto;
+  list-style: none;
+  text-align: start;
+}

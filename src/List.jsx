@@ -1,8 +1,7 @@
-export default function List(props) {
-  const category = props.category;
-  const itemsList = props.items;
+import PropTypes from "prop-types";
 
-  const listItems = itemsList.map((items) => (
+export default function List({ category = "Category", items = [] }) {
+  const listItems = items.map((items) => (
     <li key={items.id}>
       {items.name}: &nbsp;{" "}
       <b>
@@ -19,3 +18,14 @@ export default function List(props) {
     </>
   );
 }
+
+List.propTypes = {
+  category: PropTypes.string,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.number,
+      name: PropTypes.string,
+      calories: PropTypes.number,
+    }),
+  ),
+};
