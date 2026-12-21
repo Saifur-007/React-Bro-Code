@@ -1,4 +1,4 @@
-import List from "./List";
+import FoodSearch from "./FoodSearch";
 import Button02 from "./Button02";
 import ProfilePicture from "./ProfilePicture";
 
@@ -21,11 +21,7 @@ export default function App() {
 
   return (
     <>
-      {fruits.length > 0 && <List items={fruits} category="Fruits" />}
-      {vegetables.length > 0 && (
-        <List items={vegetables} category="Vegetables" />
-      )}
-
+      <FoodSearch fruits={fruits} vegetables={vegetables} />
       <Button02 />
       <ProfilePicture />
     </>
