@@ -209,7 +209,8 @@ code {
   margin-left: 10px;
 }
 
-.food-search {
+.food-search,
+.food-sort {
   display: grid;
   gap: 8px;
   width: min(90%, 420px);
@@ -219,7 +220,12 @@ code {
   font-weight: 600;
 }
 
-.food-search input {
+.food-sort {
+  margin-block: 0;
+}
+
+.food-search input,
+.food-sort select {
   width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--border);

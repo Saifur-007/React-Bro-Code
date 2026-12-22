@@ -1,16 +1,31 @@
 import { useState } from "react";
+import FoodSort from "./FoodSort";
 import List from "./List";
 
 export default function FoodSearch({ fruits, vegetables }) {
   const [query, setQuery] = useState("");
+  const [sortBy, setSortBy] = useState("default");
   const searchText = query.trim().toLowerCase();
 
-  function matchesSearch(food) {
-    return food.name.toLowerCase().includes(searchText);
+  function getResults(foods) {
+    const matches = foods.filter((food) =>
+      food.name.toLowerCase().includes(searchText)
+    );
+
+    switch (sortBy) {
+      case "name":
+        return matches.sort((a, b) => a.name.localeCompare(b.name));
+      case "lowest":
+        return matches.sort((a, b) => a.calories - b.calories);
+      case "highest":
+        return matches.sort((a, b) => b.calories - a.calories);
+      default:
+        return matches;
+    }
   }
 
-  const matchingFruits = fruits.filter(matchesSearch);
-  const matchingVegetables = vegetables.filter(matchesSearch);
+  const matchingFruits = getResults(fruits);
+  const matchingVegetables = getResults(vegetables);
 
   return (
     <>
@@ -23,6 +38,7 @@ export default function FoodSearch({ fruits, vegetables }) {
           placeholder="Try apple or corn"
         />
       </label>
+      <FoodSort sortBy={sortBy} onSortChange={setSortBy} />
       {matchingFruits.length > 0 && (
         <List items={matchingFruits} category="Fruits" />
       )}
