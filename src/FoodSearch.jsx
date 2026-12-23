@@ -1,5 +1,6 @@
 import { useState } from "react";
 import FoodSort from "./FoodSort";
+import FoodSummary from "./FoodSummary";
 import List from "./List";
 
 export default function FoodSearch({ fruits, vegetables }) {
@@ -39,14 +40,12 @@ export default function FoodSearch({ fruits, vegetables }) {
         />
       </label>
       <FoodSort sortBy={sortBy} onSortChange={setSortBy} />
+      <FoodSummary foods={[...matchingFruits, ...matchingVegetables]} />
       {matchingFruits.length > 0 && (
         <List items={matchingFruits} category="Fruits" />
       )}
       {matchingVegetables.length > 0 && (
         <List items={matchingVegetables} category="Vegetables" />
-      )}
-      {matchingFruits.length === 0 && matchingVegetables.length === 0 && (
-        <p role="status">No matching foods found.</p>
       )}
     </>
   );

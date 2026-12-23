@@ -233,6 +233,11 @@ code {
   font: 400 1rem var(--sans);
 }
 
+.food-summary {
+  margin: 16px auto;
+  color: var(--text-h);
+}
+
 .list-category {
   background-color: #609bfa;
   background-size: 100px;
