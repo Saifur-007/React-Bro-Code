@@ -220,6 +220,34 @@ code {
   font-weight: 600;
 }
 
+.food-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: min(90%, 420px);
+  margin: 0 auto 24px;
+  padding: 4px;
+  box-sizing: border-box;
+  background: var(--code-bg);
+  border-radius: 12px;
+}
+
+.food-categories button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  font: 600 16px var(--sans);
+  cursor: pointer;
+}
+
+.food-categories button[aria-pressed="true"] {
+  background: #204fa3;
+  color: white;
+}
+
 .food-sort {
   margin-block: 0;
 }
