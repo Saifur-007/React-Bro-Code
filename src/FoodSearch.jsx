@@ -3,12 +3,20 @@ import FoodCategoryFilter from "./FoodCategoryFilter";
 import FoodSort from "./FoodSort";
 import FoodSummary from "./FoodSummary";
 import List from "./List";
+import ResetFiltersButton from "./ResetFiltersButton";
 
 export default function FoodSearch({ fruits, vegetables }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [sortBy, setSortBy] = useState("default");
   const searchText = query.trim().toLowerCase();
+  const isDefault = query === "" && category === "All" && sortBy === "default";
+
+  function resetFilters() {
+    setQuery("");
+    setCategory("All");
+    setSortBy("default");
+  }
 
   function getResults(foods, foodCategory) {
     if (category !== "All" && category !== foodCategory) {
@@ -47,6 +55,7 @@ export default function FoodSearch({ fruits, vegetables }) {
       </label>
       <FoodCategoryFilter category={category} onCategoryChange={setCategory} />
       <FoodSort sortBy={sortBy} onSortChange={setSortBy} />
+      <ResetFiltersButton onReset={resetFilters} disabled={isDefault} />
       <FoodSummary foods={[...matchingFruits, ...matchingVegetables]} />
       {matchingFruits.length > 0 && (
         <List items={matchingFruits} category="Fruits" />

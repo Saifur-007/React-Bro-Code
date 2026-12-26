@@ -261,6 +261,27 @@ code {
   font: 400 1rem var(--sans);
 }
 
+.reset-filters {
+  align-self: center;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: 600 16px var(--sans);
+  cursor: pointer;
+}
+
+.reset-filters:enabled:hover {
+  background: var(--code-bg);
+}
+
+.reset-filters:disabled {
+  color: var(--text);
+  cursor: default;
+}
+
 .food-summary {
   margin: 16px auto;
   color: var(--text-h);
