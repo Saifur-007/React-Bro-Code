@@ -1,26 +1,33 @@
 import PropTypes from "prop-types";
 
-export default function List({ category = "Category", items = [] }) {
-  const listItems = items.map((items) => (
-    <li key={items.id}>
-      {items.name}: &nbsp;{" "}
-      <b>
-        {items.calories}
-        <b></b>
-      </b>
+export default function List({ category = "Category", items = [], onAdd }) {
+  const listItems = items.map(({ id, name, calories }) => (
+    <li key={id}>
+      <strong>{name}</strong>
+      <span>{calories} cal</span>
+      {onAdd && (
+        <button
+          type="button"
+          aria-label={`Add ${name} to meal`}
+          onClick={() => onAdd(id)}
+        >
+          + Add
+        </button>
+      )}
     </li>
   ));
 
   return (
     <>
       <h3 className="list-category">{category}</h3>
-      <h3 className="list-items">{listItems}</h3>
+      <ul className="list-items">{listItems}</ul>
     </>
   );
 }
 
 List.propTypes = {
   category: PropTypes.string,
+  onAdd: PropTypes.func,
   items: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.number,

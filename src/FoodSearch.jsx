@@ -5,7 +5,7 @@ import FoodSummary from "./FoodSummary";
 import List from "./List";
 import ResetFiltersButton from "./ResetFiltersButton";
 
-export default function FoodSearch({ fruits, vegetables }) {
+export default function FoodSearch({ fruits, vegetables, onAdd }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [sortBy, setSortBy] = useState("default");
@@ -58,10 +58,10 @@ export default function FoodSearch({ fruits, vegetables }) {
       <ResetFiltersButton onReset={resetFilters} disabled={isDefault} />
       <FoodSummary foods={[...matchingFruits, ...matchingVegetables]} />
       {matchingFruits.length > 0 && (
-        <List items={matchingFruits} category="Fruits" />
+        <List items={matchingFruits} category="Fruits" onAdd={onAdd} />
       )}
       {matchingVegetables.length > 0 && (
-        <List items={matchingVegetables} category="Vegetables" />
+        <List items={matchingVegetables} category="Vegetables" onAdd={onAdd} />
       )}
     </>
   );
