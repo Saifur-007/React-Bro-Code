@@ -379,13 +379,60 @@ code {
 }
 
 .list-items button,
-.meal-panel button:hover {
+.meal-panel button:enabled:hover {
   background: #204fa3;
   color: white;
 }
 
 .list-items button:hover {
   background: #143977;
+}
+
+.saved-meals form,
+.saved-meals li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.saved-meals input,
+.saved-meals li span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.saved-meals input {
+  padding: 9px 12px;
+  background: var(--bg);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: 400 16px var(--sans);
+}
+
+.saved-meals button:disabled {
+  cursor: default;
+  color: var(--text);
+}
+
+.saved-meals h3 {
+  margin: 20px 0 0;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  color: var(--text-h);
+}
+
+.saved-meals ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.saved-meals p {
+  margin-top: 8px;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 760px) {

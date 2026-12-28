@@ -1,5 +1,6 @@
 import { useState } from "react";
 import FoodSearch from "./FoodSearch";
+import SavedMeals from "./SavedMeals";
 
 export default function MealBuilder({ fruits, vegetables }) {
   const [servings, setServings] = useState({});
@@ -69,6 +70,7 @@ export default function MealBuilder({ fruits, vegetables }) {
             </button>
           </>
         )}
+        <SavedMeals servings={servings} onLoad={setServings} />
       </section>
     </div>
   );
