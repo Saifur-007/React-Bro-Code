@@ -1,15 +1,59 @@
-import { useState } from "react";
+import { useReducer } from "react";
 import FoodSearch from "./FoodSearch";
+import MealHistory from "./MealHistory";
 import SavedMeals from "./SavedMeals";
 
+const initialHistory = { past: [], servings: {}, future: [] };
+
+function mealReducer(history, action) {
+  const { past, servings, future } = history;
+
+  switch (action.type) {
+    case "undo":
+      if (!past.length) return history;
+      return {
+        past: past.slice(0, -1),
+        servings: past.at(-1),
+        future: [...future, servings],
+      };
+    case "redo":
+      if (!future.length) return history;
+      return {
+        past: [...past, servings],
+        servings: future.at(-1),
+        future: future.slice(0, -1),
+      };
+    case "change": {
+      const { id, amount } = action;
+      const count = Math.max(0, (servings[id] ?? 0) + amount);
+      return {
+        past: [...past, servings],
+        servings: { ...servings, [id]: count },
+        future: [],
+      };
+    }
+    case "load": {
+      const ids = Object.keys({ ...servings, ...action.servings });
+      const unchanged = ids.every(
+        (id) => (servings[id] ?? 0) === (action.servings[id] ?? 0)
+      );
+      if (unchanged) return history;
+      return { past: [...past, servings], servings: action.servings, future: [] };
+    }
+    default:
+      return history;
+  }
+}
+
 export default function MealBuilder({ fruits, vegetables }) {
-  const [servings, setServings] = useState({});
+  const [{ past, servings, future }, dispatch] = useReducer(mealReducer, initialHistory);
 
   function changeServings(id, amount) {
-    setServings((current) => ({
-      ...current,
-      [id]: Math.max(0, (current[id] ?? 0) + amount),
-    }));
+    dispatch({ type: "change", id, amount });
+  }
+
+  function loadMeal(nextServings) {
+    dispatch({ type: "load", servings: nextServings });
   }
 
   const meal = [...fruits, ...vegetables].filter((food) => servings[food.id] > 0);
@@ -30,7 +74,15 @@ export default function MealBuilder({ fruits, vegetables }) {
       </section>
 
       <section className="meal-panel">
-        <h2>Your meal</h2>
+        <div className="meal-heading">
+          <h2>Your meal</h2>
+          <MealHistory
+            canUndo={past.length > 0}
+            canRedo={future.length > 0}
+            onUndo={() => dispatch({ type: "undo" })}
+            onRedo={() => dispatch({ type: "redo" })}
+          />
+        </div>
         <p className="meal-total" role="status">
           <strong>{totalCalories}</strong> calories
         </p>
@@ -65,12 +117,12 @@ export default function MealBuilder({ fruits, vegetables }) {
                 </li>
               ))}
             </ul>
-            <button type="button" onClick={() => setServings({})}>
+            <button type="button" onClick={() => loadMeal({})}>
               Clear meal
             </button>
           </>
         )}
-        <SavedMeals servings={servings} onLoad={setServings} />
+        <SavedMeals servings={servings} onLoad={loadMeal} />
       </section>
     </div>
   );

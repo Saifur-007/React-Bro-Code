@@ -313,6 +313,22 @@ code {
   text-align: left;
 }
 
+.meal-heading,
+.meal-history {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meal-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.meal-heading h2 {
+  margin: 0;
+}
+
 .meal-total {
   margin: 16px 0;
   font-variant-numeric: tabular-nums;
@@ -412,7 +428,7 @@ code {
   font: 400 16px var(--sans);
 }
 
-.saved-meals button:disabled {
+.meal-panel button:disabled {
   cursor: default;
   color: var(--text);
 }
