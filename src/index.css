@@ -338,6 +338,65 @@ code {
   font-size: 2rem;
 }
 
+.meal-breakdown {
+  --fruit: #ed9343;
+  --vegetable: #179677;
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown-options {
+  display: flex;
+  gap: 6px;
+}
+
+.breakdown-options button[aria-pressed="true"] {
+  background: #204fa3;
+  color: white;
+}
+
+.breakdown-bar {
+  margin: 16px 0 10px;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--vegetable);
+}
+
+.breakdown-bar div {
+  height: 100%;
+  background: var(--fruit);
+}
+
+.meal-breakdown dl {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.meal-breakdown dt::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--fruit);
+}
+
+.meal-breakdown dl div:last-child dt::before {
+  background: var(--vegetable);
+}
+
+.meal-breakdown dd {
+  margin: 0;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
 .list-category {
   margin: 16px 0 0;
   text-align: left;

@@ -1,5 +1,6 @@
 import { useReducer } from "react";
 import FoodSearch from "./FoodSearch";
+import MealBreakdown from "./MealBreakdown";
 import MealHistory from "./MealHistory";
 import SavedMeals from "./SavedMeals";
 
@@ -86,6 +87,11 @@ export default function MealBuilder({ fruits, vegetables }) {
         <p className="meal-total" role="status">
           <strong>{totalCalories}</strong> calories
         </p>
+        <MealBreakdown
+          fruits={fruits}
+          vegetables={vegetables}
+          servings={servings}
+        />
         {meal.length === 0 ? (
           <p>Add a food to start your meal.</p>
         ) : (
