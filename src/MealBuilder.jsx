@@ -3,6 +3,7 @@ import FoodSearch from "./FoodSearch";
 import MealBreakdown from "./MealBreakdown";
 import MealHistory from "./MealHistory";
 import SavedMeals from "./SavedMeals";
+import ShoppingList from "./ShoppingList";
 
 const initialHistory = { past: [], servings: {}, future: [] };
 
@@ -123,9 +124,12 @@ export default function MealBuilder({ fruits, vegetables }) {
                 </li>
               ))}
             </ul>
-            <button type="button" onClick={() => loadMeal({})}>
-              Clear meal
-            </button>
+            <div className="meal-actions">
+              <ShoppingList meal={meal} servings={servings} />
+              <button type="button" onClick={() => loadMeal({})}>
+                Clear meal
+              </button>
+            </div>
           </>
         )}
         <SavedMeals servings={servings} onLoad={loadMeal} />

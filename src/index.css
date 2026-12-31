@@ -463,6 +463,68 @@ code {
   background: #143977;
 }
 
+.meal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shopping-list {
+  box-sizing: border-box;
+  width: min(420px, 92vw);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  accent-color: #179677;
+}
+
+.shopping-list::backdrop {
+  background: rgb(12 20 36 / 55%);
+}
+
+.shopping-list p {
+  margin-top: 16px;
+}
+
+.shopping-list progress {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.shopping-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.shopping-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.shopping-list input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.shopping-list span {
+  flex: 1;
+  color: var(--text-h);
+  text-transform: capitalize;
+}
+
+.shopping-list input:checked + span {
+  color: var(--text);
+  text-decoration: line-through;
+}
+
 .saved-meals form,
 .saved-meals li {
   display: flex;
